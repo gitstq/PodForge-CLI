@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "podforge-cli"
+version = "1.0.0"
+description = "🎙️ Lightweight Terminal AI Podcast Intelligent Generation Engine"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [{name = "gitstq"}]
+keywords = ["podcast", "tts", "ai", "cli", "audio", "text-to-speech"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+
+[project.scripts]
+podforge = "podforge.__main__:main"
+
+[project.optional-dependencies]
+tts = ["edge-tts>=6.1.0"]
+audio = ["pydub>=0.25.1"]
+full = ["edge-tts>=6.1.0", "pydub>=0.25.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
